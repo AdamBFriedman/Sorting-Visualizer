@@ -1,29 +1,39 @@
 body {
   text-align: center;
   background-color: #051e3e;
-  max-height: 100vh !important;
+  margin: 0;
 }
 
 .flex-wrapper {
   display: flex;
   text-align: center;
-  justify-content: center;
+  align-items: center;
   flex-direction: column;
+  padding: 1rem;
 }
 
 .array-container {
-  flex: 1;
-  height: 80% !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: min(2px, calc(50% / var(--bar-count)));
+  width: 100%;
+  max-width: 1500px;
+  height: min(60vh, 730px);
 }
 
 .array-bar {
-  width: 2px;
-  display: inline-block;
-  margin: 0 1px;
+  flex: 1 1 0;
+  max-width: 2px;
+  min-width: 0;
 }
 
 .button-row {
-  width: 100vw;
+  width: 100%;
+}
+
+.button-row [role='alert'] {
+  color: white;
 }
 
 button {
@@ -105,12 +115,6 @@ input[type='number'] {
 }
 
 @media only screen and (max-width: 600px) {
-  .array-container {
-    position: absolute;
-    top: -8vh;
-    transform: scale(0.75);
-  }
-
   .mergeSort__container {
     display: none;
   }
@@ -118,15 +122,6 @@ input[type='number'] {
   button {
     margin: 5px 5px;
     padding: 0.5em;
-    bottom: 0 !important;
-  }
-
-  .button-row {
-    position: absolute;
-    bottom: -7vh;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
   }
 
   label {
@@ -136,8 +131,8 @@ input[type='number'] {
   }
 
   input {
-    width: 2em;
-    height: 1em;
+    width: 4em;
+    height: 2em;
     margin: 0 0 0 1em;
     font-size: 1em;
   }

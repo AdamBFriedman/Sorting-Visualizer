@@ -1,8 +1,9 @@
 export function getMergeSortAnimations(array) {
     const animations = [];
-    if (array.length <= 1) return array;
+    if (array.length <= 1) return animations;
+    const mainArray = array.slice();
     const auxiliaryArray = array.slice();
-    mergeSortHelper(array, 0, array.length - 1, auxiliaryArray, animations);
+    mergeSortHelper(mainArray, 0, mainArray.length - 1, auxiliaryArray, animations);
     return animations;
   }
   
