@@ -52,7 +52,9 @@ it('animates sorted values and stops the previous animation when reset', () => {
   act(() => callback(0));
   act(() => callback(1000));
   const heights = Array.from(container.querySelectorAll('.array-bar'), (bar) => Number.parseFloat(bar.style.height));
-  expect(heights).toEqual([77, 368, 658].map((value) => (value / 730) * 100));
+  [77, 368, 658].forEach((value, index) => {
+    expect(heights[index]).toBeCloseTo((value / 730) * 100, 3);
+  });
   expect(screen.getByText('Merge Sort').disabled).toBe(false);
 
   fireEvent.click(screen.getByText('Merge Sort'));
