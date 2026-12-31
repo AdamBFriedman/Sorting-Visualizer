@@ -1,6 +1,5 @@
-import React from 'react';
 import './App.css';
-import SortingVisualizer from './components/SortingVisualizer'
+import SortingVisualizer from './components/SortingVisualizer';
 
 function App() {
   return (
